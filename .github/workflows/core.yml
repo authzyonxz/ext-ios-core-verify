@@ -1,0 +1,18 @@
+name: Core tests
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        run: |
+          export HOME="$(mktemp -d)"
+          clang++ -std=c++20 -fobjc-arc -fblocks -Wno-deprecated-declarations \
+            -I app app/Core.mm tests/core_tests.mm tests/stub/Access.mm \
+            -framework Foundation -o /tmp/core_tests
+          /tmp/core_tests
