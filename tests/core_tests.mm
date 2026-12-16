@@ -311,7 +311,7 @@ static void testUnicodeAndLarge(void) {
     CHECK([readFile(target) isEqualToData:bytes("UNICODE-ORIGINAL")]);
 
     NSMutableData *big = [NSMutableData dataWithLength:6 * 1024 * 1024];
-    uint8_t *p = big.mutableBytes;
+    uint8_t *p = (uint8_t *)big.mutableBytes;
     for (NSUInteger i = 0; i < big.length; i++) p[i] = (uint8_t)(i * 131 + 17);
     NSString *bigTarget = writeFile(root, @"Documents/big.bin", bytes("BIG-ORIGINAL"), 0600);
     error = nil;
